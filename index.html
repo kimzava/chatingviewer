@@ -270,7 +270,7 @@ function parseTime(s) {
 function parse(text) {
   const lines = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").split("\n");
   const out = [];
-  let day = null, cur = null, room = "", saved = null;
+  let day = null, cur = null, room = "", saved = null, seen = false;
 
   const push = () => { if (cur) { cur.text = cur.text.replace(/\s+$/, ""); out.push(cur); cur = null; } };
   const start = (date, t, sender, text, type) => {
@@ -283,7 +283,7 @@ function parse(text) {
     const raw = lines[i], line = raw.trim();
     let m, d, t;
 
-    if (i < 8 && !cur) {
+    if (!seen) {
       if ((m = line.match(RE.title)) || (m = line.match(RE.titleE))) { room = m[1].trim(); continue; }
       if ((m = line.match(RE.saved))) { d = parseDate(m[1]); if (d) { saved = dstr(d); day = day || saved; } continue; }
     }
@@ -293,32 +293,32 @@ function parse(text) {
     if (RE.bar.test(line)) {
       const inner = line.replace(/^\s*-+|-+\s*$/g, "");
       d = parseDate(inner);
-      push(); if (d) day = dstr(d);
+      push(); if (d) { day = dstr(d); seen = true; }
       continue;
     }
     // 날짜만 있는 줄 ( 2026년 8월 24일 월요일 / Monday, August 24, 2026 )
-    if ((m = line.match(RE.onlyD))) { d = parseDate(m[1]); if (d) { push(); day = dstr(d); continue; } }
+    if ((m = line.match(RE.onlyD))) { d = parseDate(m[1]); if (d) { push(); day = dstr(d); seen = true; continue; } }
 
     // 날짜 + 시각 + 이름 + 콜론
     if ((m = line.match(RE.msg))) {
       d = parseDate(m[1]); t = parseTime(m[2]);
-      if (d && t) { day = dstr(d); start(day, t, m[3].trim(), m[4], "talk"); continue; }
+      if (d && t) { day = dstr(d); seen = true; start(day, t, m[3].trim(), m[4], "talk"); continue; }
     }
     // 날짜 + 시각 + 콜론 (시스템 안내)
     if ((m = line.match(RE.sysTs))) {
       d = parseDate(m[1]);
-      if (d) { day = dstr(d); sys(m[3]); continue; }
+      if (d) { day = dstr(d); seen = true; sys(m[3]); continue; }
     }
     // [이름] [오후 11:56] 내용  /  [name] [11:56 PM] text
     if ((m = line.match(RE.brk))) {
       t = parseTime(m[2]);
-      if (t && /\d:\d/.test(m[2])) { start(day || saved || "", t, m[1].trim(), m[3], "talk"); continue; }
+      if (t && /\d:\d/.test(m[2])) { seen = true; start(day || saved || "", t, m[1].trim(), m[3], "talk"); continue; }
     }
     // 시각 없는 입퇴장 안내
     if (RE.join.test(line)) { sys(line); continue; }
     // 앞 말풍선에 이어지는 줄
     if (cur) { cur.text += "\n" + raw; continue; }
-    if (line) sys(line);
+    if (line && seen) sys(line);          // 본문 시작 전 머리말(파일명·저장 날짜 등)은 버림
   }
   push();
 
