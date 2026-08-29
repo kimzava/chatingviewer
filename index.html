@@ -230,6 +230,7 @@ const RE = {
   iSys: /^(\d{4})년 (\d{1,2})월 (\d{1,2})일 (오전|오후) (\d{1,2}):(\d{2}): ?([\s\S]*)$/,
   iDate: /^(\d{4})년 (\d{1,2})월 (\d{1,2})일 [월화수목금토일]요일\s*$/,
   saved: /^저장한 날짜\s*:\s*(\d{4})[-.](\d{1,2})[-.](\d{1,2})/,
+  sys: /^.{1,60}(?:님이 (?:들어왔습니다|나갔습니다|나갔습니다\(강제퇴장\))|님을 초대했습니다|님이 방장으로 변경되었습니다)\.?$|^.{1,60}\s(?:joined|left) this chatroom\.?$|^.{1,60}\shas (?:joined|left)\.?$/,
   title: /^(.+?)\s*님?과[의]?\s*카카오톡 대화$/
 };
 
@@ -290,9 +291,14 @@ function parse(text) {
     }
     if (RE.aBar.test(line)) { push(); continue; }
 
-    if (cur) { cur.text += "\n" + raw; continue; }        // 줄바꿈 포함 장문 이어붙이기
-    if (line.trim()) {                                     // 시간 없는 시스템 안내문
-      out.push({ date: curDate || saved || "", time: "", ts: "", sender: "", text: line, type: "system" });
+    if (line.trim() && RE.sys.test(line.trim())) {         // 시간 없는 입퇴장 안내문
+      push();
+      out.push({ date: curDate || saved || "", time: "", ts: "", sender: "", text: line.trim(), type: "system" });
+      continue;
+    }
+    if (cur) { cur.text += "\n" + raw; continue; }          // 줄바꿈 포함 장문 이어붙이기
+    if (line.trim()) {
+      out.push({ date: curDate || saved || "", time: "", ts: "", sender: "", text: line.trim(), type: "system" });
     }
   }
   push();
@@ -517,7 +523,7 @@ async function load(file) {
     $("bar").classList.remove("hide");
     $("main").classList.remove("hide");
     renderWindow(items.length - 400, items.length, "bottom");
-    toast(`${msgs.length.toLocaleString()}건을 불러왔습니다`);
+    toast(`${msgs.length.toLocaleString()}건을 불러왔습니다 · 상단 '내 이름'에서 본인을 고르면 오른쪽 노란 말풍선으로 표시됩니다`, 5000);
   } catch (e) {
     console.error(e);
     toast("파일을 여는 중 문제가 생겼습니다. 다른 파일로 다시 시도해 주세요.");
