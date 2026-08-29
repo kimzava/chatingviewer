@@ -10,7 +10,6 @@
     --mine:#fef01b;
     --other:#ffffff;
     --ink:#1b1c1e;
-    --ink-dim:#5b6470;
     --chrome:#20262e;
     --chrome-2:#2b333d;
     --chrome-line:#3a444f;
@@ -18,134 +17,122 @@
     --chrome-dim:#93a1b0;
     --accent:#ffe14d;
     --mark:#ff8ad6;
-    --radius:14px;
+    --radius:16px;
     --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
     --sans:"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{height:100%}
-  body{
-    margin:0;font-family:var(--sans);color:var(--ink);
-    background:var(--chrome);
-    display:flex;flex-direction:column;overflow:hidden;
-    -webkit-text-size-adjust:100%;
-  }
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--chrome);
+    display:flex;flex-direction:column;overflow:hidden;-webkit-text-size-adjust:100%}
 
-  /* ── 상단 크롬 ── */
   .topbar{background:var(--chrome);color:var(--chrome-ink);border-bottom:1px solid var(--chrome-line);flex:none}
-  .row{display:flex;align-items:center;gap:10px;padding:9px 14px}
+  .row{display:flex;align-items:center;gap:8px;padding:9px 14px}
   .row+.row{border-top:1px solid var(--chrome-line)}
   .brand{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--chrome-dim);white-space:nowrap}
   .roomname{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
   .meta{font-family:var(--mono);font-size:11px;color:var(--chrome-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
   button,select,input{font-family:inherit;font-size:13px}
-  .btn{
-    background:var(--chrome-2);color:var(--chrome-ink);border:1px solid var(--chrome-line);
-    border-radius:8px;padding:7px 11px;cursor:pointer;line-height:1;white-space:nowrap;
-  }
+  .btn{background:var(--chrome-2);color:var(--chrome-ink);border:1px solid var(--chrome-line);
+    border-radius:8px;padding:7px 11px;cursor:pointer;line-height:1;white-space:nowrap}
   .btn:hover{background:#38424e}
   .btn:disabled{opacity:.4;cursor:default}
   .btn.primary{background:var(--accent);color:#241f00;border-color:#d8bd21;font-weight:700}
   .btn.primary:hover{background:#ffe97a}
-  .field{
-    background:#161b21;color:var(--chrome-ink);border:1px solid var(--chrome-line);
-    border-radius:8px;padding:7px 10px;
-  }
+  .field{background:#161b21;color:var(--chrome-ink);border:1px solid var(--chrome-line);border-radius:8px;padding:7px 10px}
   .field::placeholder{color:#6d7a88}
   #q{flex:1;min-width:80px}
-  select.field{cursor:pointer}
-  input[type=date].field{color-scheme:dark}
+  select.field{cursor:pointer;max-width:190px}
   :is(button,input,select):focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .hitcount{font-family:var(--mono);font-size:12px;color:var(--chrome-dim);min-width:74px;text-align:center}
   .spacer{flex:1}
   .lbl{font-size:12px;color:var(--chrome-dim);white-space:nowrap}
 
-  /* ── 대화 영역 ── */
-  #chat{
-    flex:1;overflow-y:auto;overflow-x:hidden;background:var(--chat-bg);
-    padding:14px 12px 40px;overscroll-behavior:contain;
-  }
-  .wrap{max-width:840px;margin:0 auto}
+  main{position:relative;flex:1;display:flex;min-height:0}
+  #chat{flex:1;overflow-y:auto;overflow-x:hidden;background:var(--chat-bg);padding:14px 12px 40px;overscroll-behavior:contain}
+  .wrap{max-width:860px;margin:0 auto}
 
   .datesep{display:flex;justify-content:center;margin:18px 0 14px}
-  .datesep span{
-    background:rgba(0,0,0,.18);color:#fff;font-size:12px;font-weight:600;
-    padding:5px 14px;border-radius:20px;letter-spacing:.02em;
-  }
+  .datesep button{
+    background:rgba(0,0,0,.16);color:#20303d;font-size:13px;font-weight:600;font-family:inherit;
+    padding:7px 16px;border-radius:22px;border:none;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .datesep button:hover{background:rgba(0,0,0,.24)}
+  .datesep button::after{content:"›";font-size:16px;opacity:.65;line-height:1}
   .sys{display:flex;justify-content:center;margin:8px 0}
-  .sys span{
-    background:rgba(255,255,255,.55);color:#3d4752;font-size:12px;
-    padding:5px 12px;border-radius:20px;max-width:80%;text-align:center;word-break:break-word;
-  }
+  .sys span{background:rgba(0,0,0,.13);color:#26333f;font-size:12.5px;padding:7px 14px;border-radius:22px;
+    max-width:82%;text-align:center;word-break:break-word}
 
-  .msg{display:flex;gap:8px;margin-top:2px;align-items:flex-end}
-  .msg.head{margin-top:12px}
+  .msg{display:flex;gap:8px;margin-top:3px;align-items:flex-end}
+  .msg.head{margin-top:14px}
   .msg.mine{flex-direction:row-reverse}
-  .avatar{
-    width:38px;height:38px;border-radius:14px;flex:none;align-self:flex-start;
-    display:grid;place-items:center;color:#fff;font-weight:700;font-size:15px;
-    background:#8a94a6;user-select:none;
-  }
+  .avatar{width:40px;height:40px;border-radius:15px;flex:none;align-self:flex-start;overflow:hidden;
+    display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px;user-select:none}
   .avatar.ghost{background:none}
-  .stack{min-width:0;max-width:calc(100% - 110px)}
-  .name{font-size:12.5px;color:#33404d;margin:0 0 4px 2px}
+  .stack{min-width:0;max-width:calc(100% - 116px)}
+  .name{font-size:13px;color:#2c3946;margin:0 0 5px 3px}
   .line{display:flex;align-items:flex-end;gap:5px}
   .msg.mine .line{flex-direction:row-reverse}
-  .bubble{
-    background:var(--other);border-radius:var(--radius);padding:8px 11px;
-    font-size:14.5px;line-height:1.48;white-space:pre-wrap;word-break:break-word;
-    box-shadow:0 1px 1px rgba(0,0,0,.06);position:relative;
-  }
+  .bubble{background:var(--other);border-radius:var(--radius);padding:9px 12px;font-size:14.5px;line-height:1.5;
+    white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.05)}
   .msg.mine .bubble{background:var(--mine)}
-  .msg.head .bubble{border-top-left-radius:4px}
-  .msg.mine.head .bubble{border-top-left-radius:var(--radius);border-top-right-radius:4px}
-  .time{font-size:11px;color:#48545f;white-space:nowrap;padding-bottom:2px}
+  .msg.head .bubble{border-top-left-radius:5px}
+  .msg.mine.head .bubble{border-top-left-radius:var(--radius);border-top-right-radius:5px}
+  .time{font-size:11px;color:#4a5763;white-space:nowrap;padding-bottom:2px}
   .bubble a{color:#1263c4}
   .msg.mine .bubble a{color:#0b4ea2}
   mark{background:var(--mark);color:#20101c;border-radius:3px;padding:0 1px}
   .msg.focus .bubble{outline:2px solid #2f6fd0;outline-offset:2px}
 
-  /* ── 시작 화면 ── */
-  #start{
-    flex:1;display:grid;place-items:center;background:var(--chrome);padding:24px;
-  }
-  .card{
-    width:min(560px,100%);border:1px dashed var(--chrome-line);border-radius:18px;
-    background:var(--chrome-2);padding:34px 30px;text-align:center;color:var(--chrome-ink);
-  }
+  #start{flex:1;display:grid;place-items:center;background:var(--chrome);padding:24px;overflow:auto}
+  .card{width:min(600px,100%);border:1px dashed var(--chrome-line);border-radius:18px;background:var(--chrome-2);
+    padding:34px 30px;text-align:center;color:var(--chrome-ink)}
   .card.drag{border-color:var(--accent);background:#333c48}
   .card h1{margin:0 0 6px;font-size:20px}
   .card p{margin:0 0 20px;color:var(--chrome-dim);font-size:13.5px;line-height:1.7}
-  .steps{
-    text-align:left;font-size:12.5px;color:var(--chrome-dim);line-height:1.9;
-    border-top:1px solid var(--chrome-line);margin-top:22px;padding-top:16px;
-  }
+  .steps{text-align:left;font-size:12.5px;color:var(--chrome-dim);line-height:1.9;
+    border-top:1px solid var(--chrome-line);margin-top:22px;padding-top:16px}
   .steps b{color:var(--chrome-ink);font-weight:600}
+  #diag{text-align:left;margin-top:18px;border:1px solid #7a4a4a;background:#2f2326;border-radius:12px;padding:14px 16px}
+  #diag h2{margin:0 0 8px;font-size:14px;color:#ffb4b4}
+  #diag pre{margin:0;font-family:var(--mono);font-size:11.5px;color:#e0d3d3;white-space:pre-wrap;word-break:break-all;line-height:1.7}
   .hide{display:none !important}
 
-  .toast{
-    position:fixed;left:50%;bottom:22px;transform:translateX(-50%);
-    background:rgba(20,25,31,.94);color:#fff;font-size:13px;padding:10px 16px;
-    border-radius:10px;z-index:20;pointer-events:none;transition:opacity .25s;
-  }
-  .jump{
-    position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:6px;z-index:5;
-  }
-  .jump button{
-    width:38px;height:38px;border-radius:50%;border:none;background:rgba(30,38,46,.72);
-    color:#fff;font-size:15px;cursor:pointer;
-  }
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(20,25,31,.94);color:#fff;
+    font-size:13px;padding:10px 16px;border-radius:10px;z-index:40;pointer-events:none;transition:opacity .25s;
+    max-width:90vw;text-align:center}
+  .jump{position:absolute;right:18px;bottom:18px;display:flex;flex-direction:column;gap:6px;z-index:5}
+  .jump button{width:38px;height:38px;border-radius:50%;border:none;background:rgba(30,38,46,.72);color:#fff;font-size:15px;cursor:pointer}
   .jump button:hover{background:rgba(30,38,46,.92)}
-  main{position:relative;flex:1;display:flex;min-height:0}
-  #chat{flex:1}
+
+  /* 달력 */
+  #calBack{position:fixed;inset:0;background:rgba(15,20,26,.55);z-index:30;display:flex;align-items:center;justify-content:center}
+  .cal{background:#fff;border-radius:20px;width:min(420px,94vw);padding:18px 16px 20px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+  .calhead{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+  .calhead button{border:none;background:none;font-size:22px;color:#33404d;cursor:pointer;padding:4px 10px;border-radius:10px}
+  .calhead button:hover{background:#f0f2f5}
+  .calhead button:disabled{color:#c8ced6;cursor:default;background:none}
+  .calhead select{flex:1;text-align:center;border:none;background:none;font-size:18px;font-weight:700;color:#1b1c1e;
+    font-family:inherit;cursor:pointer;text-align-last:center}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .dow{text-align:center;font-size:12px;color:#8b95a1;padding:6px 0 10px}
+  .dow.sun{color:#e06666}
+  .day{aspect-ratio:1;border:none;background:none;border-radius:50%;font-size:15px;font-family:inherit;
+    color:#c3c9d1;cursor:default}
+  .day.has{color:#1b1c1e;cursor:pointer;font-weight:600}
+  .day.has:hover{background:#eef1f4}
+  .day.sel{background:#2f6fd0;color:#fff}
+  .calfoot{margin-top:14px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#8b95a1}
+  .calfoot button{border:none;background:#f0f2f5;border-radius:9px;padding:8px 14px;font-family:inherit;font-size:13px;cursor:pointer}
 
   @media (max-width:760px){
     .row{padding:8px 10px;flex-wrap:wrap}
     .brand{display:none}
     .meta{width:100%;order:9}
-    .stack{max-width:calc(100% - 70px)}
+    .stack{max-width:calc(100% - 72px)}
     .lbl{display:none}
+    #calBack{align-items:flex-end}
+    .cal{width:100%;border-radius:20px 20px 0 0;padding-bottom:28px}
   }
   @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto !important;transition:none !important}}
 </style>
@@ -165,9 +152,8 @@
     <button class="btn" id="prevHit" title="이전 결과 (Shift+Enter)">↑</button>
     <button class="btn" id="nextHit" title="다음 결과 (Enter)">↓</button>
     <span class="spacer"></span>
-    <span class="lbl">날짜</span>
     <button class="btn" id="dayPrev" title="이전 날짜">◀</button>
-    <input class="field" id="datePick" type="date">
+    <button class="btn" id="dateBtn">📅 날짜</button>
     <button class="btn" id="dayNext" title="다음 날짜">▶</button>
     <span class="lbl">내 이름</span>
     <select class="field" id="meSel"><option value="">선택 안 함</option></select>
@@ -181,11 +167,15 @@
        파일은 이 브라우저 안에서만 열리고 어디에도 전송되지 않습니다.</p>
     <button class="btn primary" id="btnOpen">대화 파일 열기</button>
     <input type="file" id="file" accept=".txt,text/plain" hidden>
+    <div id="diag" class="hide">
+      <h2>이 파일의 대화 형식을 아직 모릅니다</h2>
+      <pre id="diagLines"></pre>
+    </div>
     <div class="steps">
       <b>파일 내보내는 법</b><br>
       아이폰 — 대화방 → 메뉴(≡) → 설정(⚙) → 대화 내용 내보내기 → 텍스트만 보내기<br>
       안드로이드 — 대화방 → 메뉴(≡) → 우측 상단 ⋮ → 대화 내용 → 텍스트 메시지만 보내기<br>
-      <b>지원 형식</b> — iOS · 안드로이드 · PC 내보내기 (UTF‑8 / EUC‑KR 자동 인식)
+      <b>지원 형식</b> — iOS · 안드로이드 · PC, 한국어/영어 내보내기 (UTF‑8 · EUC‑KR 자동 인식)
     </div>
   </div>
 </section>
@@ -198,156 +188,170 @@
   </div>
 </main>
 
+<div id="calBack" class="hide">
+  <div class="cal" role="dialog" aria-label="날짜 선택">
+    <div class="calhead">
+      <button id="calPrev" title="이전 달">‹</button>
+      <select id="calMonth"></select>
+      <button id="calNext" title="다음 달">›</button>
+    </div>
+    <div class="grid" id="calDow"></div>
+    <div class="grid" id="calGrid"></div>
+    <div class="calfoot">
+      <span>진한 날짜에 대화가 있습니다</span>
+      <button id="calClose">닫기</button>
+    </div>
+  </div>
+</div>
+
 <script>
 "use strict";
 
-/* ────────────────────────────── 상태 ────────────────────────────── */
-let msgs = [];        // {date,time,ts,sender,text,type}
-let items = [];       // 렌더 단위: date | system | talk
-let msgItem = [];     // 메시지 index -> item index
-let dateFirst = new Map(); // 'YYYY-MM-DD' -> item index
-let dateList = [];
-let hits = [];        // item index 배열
-let hitPos = -1;
-let query = "";
-let me = "";
-let focusItem = -1;
-
+/* ─────────────────────────── 상태 ─────────────────────────── */
+let msgs = [], items = [], msgItem = [];
+let dateFirst = new Map(), dateList = [], monthList = [];
+let hits = [], hitPos = -1, query = "", me = "", focusItem = -1, curDate = "";
 const CHUNK = 250, MAX_WIN = 1200, PAD = 400;
 let winStart = 0, winEnd = 0, busy = false;
-
 const $ = id => document.getElementById(id);
 const chat = $("chat"), wrap = $("wrap");
 
-/* ────────────────────────────── 파싱 ────────────────────────────── */
+/* ─────────────────────────── 형식 인식 ─────────────────────────── */
+const MON = { jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12 };
+const D =
+  "(?:\\d{4}년\\s*\\d{1,2}월\\s*\\d{1,2}일" +
+  "|\\d{4}\\.\\s?\\d{1,2}\\.\\s?\\d{1,2}\\.?" +
+  "|\\d{4}[-/]\\d{1,2}[-/]\\d{1,2}" +
+  "|[A-Za-z]{3,9}\\.?\\s+\\d{1,2},?\\s*\\d{4}" +
+  "|\\d{1,2}\\s+[A-Za-z]{3,9}\\.?,?\\s+\\d{4})";
+const T = "(?:(?:오전|오후|AM|PM|am|pm)\\s*)?\\d{1,2}:\\d{2}(?::\\d{2})?(?:\\s*(?:AM|PM|am|pm))?";
+
 const RE = {
-  aKR : /^\[(.+?)\] \[(오전|오후) (\d{1,2}):(\d{2})\] ?([\s\S]*)$/,
-  aEN : /^\[(.+?)\] \[(\d{1,2}):(\d{2})\s*([AP]M)\] ?([\s\S]*)$/,
-  aDate: /^-{3,}\s*(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일.*?-{3,}\s*$/,
-  aBar : /^-{5,}.*-{5,}\s*$/,
-  iKR : /^(\d{4})년 (\d{1,2})월 (\d{1,2})일 (오전|오후) (\d{1,2}):(\d{2}), (.+?) : ([\s\S]*)$/,
-  iKR2: /^(\d{4})\.\s?(\d{1,2})\.\s?(\d{1,2})\.?\s+(오전|오후) (\d{1,2}):(\d{2}), (.+?) : ([\s\S]*)$/,
-  iSys: /^(\d{4})년 (\d{1,2})월 (\d{1,2})일 (오전|오후) (\d{1,2}):(\d{2}): ?([\s\S]*)$/,
-  iDate: /^(\d{4})년 (\d{1,2})월 (\d{1,2})일 [월화수목금토일]요일\s*$/,
-  saved: /^저장한 날짜\s*:\s*(\d{4})[-.](\d{1,2})[-.](\d{1,2})/,
-  sys: /^.{1,60}(?:님이 (?:들어왔습니다|나갔습니다|나갔습니다\(강제퇴장\))|님을 초대했습니다|님이 방장으로 변경되었습니다)\.?$|^.{1,60}\s(?:joined|left) this chatroom\.?$|^.{1,60}\shas (?:joined|left)\.?$/,
-  title: /^(.+?)\s*님?과[의]?\s*카카오톡 대화$/
+  msg   : new RegExp("^(" + D + ")[,]?\\s+(?:at\\s+)?(" + T + ")\\s*,\\s*(.+?)\\s:\\s([\\s\\S]*)$"),
+  sysTs : new RegExp("^(" + D + ")[,]?\\s+(?:at\\s+)?(" + T + ")\\s*:\\s?([\\s\\S]*)$"),
+  brk   : /^\[([^\]]{1,60})\]\s*\[([^\]]{1,24})\]\s?([\s\S]*)$/,
+  bar   : /^\s*-{3,}.*-{3,}\s*$/,
+  onlyD : new RegExp("^(?:[A-Za-z]+,?\\s+)?(" + D + ")(?:\\s*[월화수목금토일]요일|\\s*[A-Za-z]+day)?\\s*$"),
+  anyD  : new RegExp(D),
+  time  : /(오전|오후|AM|PM|am|pm)?\s*(\d{1,2}):(\d{2})(?::\d{2})?\s*(AM|PM|am|pm)?/,
+  saved : /^(?:저장한 날짜|Date Saved|Saved on)\s*:\s*(.+)$/i,
+  title : /^(.+?)\s*(?:님?과[의]?\s*카카오톡 대화|님과의 대화)$/,
+  titleE: /^Chat(?:ting)? (?:with|in) (.+?)\.?$/i,
+  join  : /^.{1,60}(?:님이 (?:들어왔습니다|나갔습니다)|님을 초대했습니다|님이 방장으로 변경되었습니다)[.]?$|^.{1,60}\s(?:joined|left) this chatroom[.]?$|^.{1,60}\shas (?:joined|left)[.]?$/
 };
 
 const pad2 = n => String(n).padStart(2, "0");
-const ymd = (y, m, d) => `${y}-${pad2(m)}-${pad2(d)}`;
-
-function h24(ampm, h) {
-  h = +h;
-  if (ampm === "오후" || ampm === "PM") return h === 12 ? 12 : h + 12;
-  return h === 12 ? 0 : h;
+function parseDate(s) {
+  let m;
+  if ((m = s.match(/(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일/))) return [+m[1], +m[2], +m[3]];
+  if ((m = s.match(/(\d{4})\.\s?(\d{1,2})\.\s?(\d{1,2})/)))   return [+m[1], +m[2], +m[3]];
+  if ((m = s.match(/(\d{4})[-/](\d{1,2})[-/](\d{1,2})/)))     return [+m[1], +m[2], +m[3]];
+  if ((m = s.match(/([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s*(\d{4})/))) {
+    const mo = MON[m[1].slice(0, 3).toLowerCase()]; if (mo) return [+m[3], mo, +m[2]];
+  }
+  if ((m = s.match(/(\d{1,2})\s+([A-Za-z]{3,9})\.?,?\s+(\d{4})/))) {
+    const mo = MON[m[2].slice(0, 3).toLowerCase()]; if (mo) return [+m[3], mo, +m[1]];
+  }
+  return null;
 }
-const label = (ampm, h, mi) => `${ampm === "PM" ? "오후" : ampm === "AM" ? "오전" : ampm} ${+h}:${mi}`;
+const dstr = a => `${a[0]}-${pad2(a[1])}-${pad2(a[2])}`;
 
+function parseTime(s) {
+  const m = s.match(RE.time);
+  if (!m) return null;
+  const ap = (m[1] || m[4] || "").toUpperCase();
+  let h = +m[2];
+  if (ap === "오후" || ap === "PM") h = h === 12 ? 12 : h + 12;
+  else if (ap === "오전" || ap === "AM") h = h === 12 ? 0 : h;
+  return { hm: pad2(h) + ":" + m[3], label: s.trim().replace(/(\d{1,2}:\d{2}):\d{2}/, "$1").replace(/\s+/g, " ") };
+}
+
+/* ─────────────────────────── 파싱 ─────────────────────────── */
 function parse(text) {
   const lines = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n").split("\n");
   const out = [];
-  let curDate = null, cur = null, room = "", saved = "";
+  let day = null, cur = null, room = "", saved = null;
 
-  const push = () => {
-    if (cur) { cur.text = cur.text.replace(/[\s\u200b]+$/, ""); out.push(cur); cur = null; }
-  };
-  const add = (date, time, hh, mm, sender, text, type) => {
+  const push = () => { if (cur) { cur.text = cur.text.replace(/\s+$/, ""); out.push(cur); cur = null; } };
+  const start = (date, t, sender, text, type) => {
     push();
-    cur = { date, time, ts: date + " " + pad2(hh) + ":" + mm, sender, text, type };
+    cur = { date, time: t ? t.label : "", hm: t ? t.hm : "", sender, text, type };
   };
+  const sys = txt => { push(); out.push({ date: day || saved || "", time: "", hm: "", sender: "", text: txt, type: "system" }); };
 
   for (let i = 0; i < lines.length; i++) {
-    const raw = lines[i];
-    const line = raw.replace(/\s+$/, "");
-    let m;
+    const raw = lines[i], line = raw.trim();
+    let m, d, t;
 
-    if (i < 6) {
-      if ((m = line.match(RE.title))) { room = m[1].trim(); continue; }
-      if ((m = line.match(RE.saved))) { saved = ymd(m[1], m[2], m[3]); curDate = curDate || saved; continue; }
+    if (i < 8 && !cur) {
+      if ((m = line.match(RE.title)) || (m = line.match(RE.titleE))) { room = m[1].trim(); continue; }
+      if ((m = line.match(RE.saved))) { d = parseDate(m[1]); if (d) { saved = dstr(d); day = day || saved; } continue; }
     }
     if (!line && !cur) continue;
 
-    if ((m = line.match(RE.aDate))) { push(); curDate = ymd(m[1], m[2], m[3]); continue; }
-    if ((m = line.match(RE.iDate))) { push(); curDate = ymd(m[1], m[2], m[3]); continue; }
+    // 날짜 구분선 ( --------------- 2026년 8월 24일 월요일 --------------- )
+    if (RE.bar.test(line)) {
+      const inner = line.replace(/^\s*-+|-+\s*$/g, "");
+      d = parseDate(inner);
+      push(); if (d) day = dstr(d);
+      continue;
+    }
+    // 날짜만 있는 줄 ( 2026년 8월 24일 월요일 / Monday, August 24, 2026 )
+    if ((m = line.match(RE.onlyD))) { d = parseDate(m[1]); if (d) { push(); day = dstr(d); continue; } }
 
-    if ((m = line.match(RE.iKR)) || (m = line.match(RE.iKR2))) {
-      curDate = ymd(m[1], m[2], m[3]);
-      add(curDate, label(m[4], m[5], m[6]), h24(m[4], m[5]), m[6], m[7].trim(), m[8], "talk");
-      continue;
+    // 날짜 + 시각 + 이름 + 콜론
+    if ((m = line.match(RE.msg))) {
+      d = parseDate(m[1]); t = parseTime(m[2]);
+      if (d && t) { day = dstr(d); start(day, t, m[3].trim(), m[4], "talk"); continue; }
     }
-    if ((m = line.match(RE.iSys))) {
-      curDate = ymd(m[1], m[2], m[3]);
-      add(curDate, label(m[4], m[5], m[6]), h24(m[4], m[5]), m[6], "", m[7], "system");
-      continue;
+    // 날짜 + 시각 + 콜론 (시스템 안내)
+    if ((m = line.match(RE.sysTs))) {
+      d = parseDate(m[1]);
+      if (d) { day = dstr(d); sys(m[3]); continue; }
     }
-    if ((m = line.match(RE.aKR))) {
-      add(curDate || saved, label(m[2], m[3], m[4]), h24(m[2], m[3]), m[4], m[1].trim(), m[5], "talk");
-      continue;
+    // [이름] [오후 11:56] 내용  /  [name] [11:56 PM] text
+    if ((m = line.match(RE.brk))) {
+      t = parseTime(m[2]);
+      if (t && /\d:\d/.test(m[2])) { start(day || saved || "", t, m[1].trim(), m[3], "talk"); continue; }
     }
-    if ((m = line.match(RE.aEN))) {
-      add(curDate || saved, label(m[4], m[2], m[3]), h24(m[4], m[2]), m[3], m[1].trim(), m[5], "talk");
-      continue;
-    }
-    if (RE.aBar.test(line)) { push(); continue; }
-
-    if (line.trim() && RE.sys.test(line.trim())) {         // 시간 없는 입퇴장 안내문
-      push();
-      out.push({ date: curDate || saved || "", time: "", ts: "", sender: "", text: line.trim(), type: "system" });
-      continue;
-    }
-    if (cur) { cur.text += "\n" + raw; continue; }          // 줄바꿈 포함 장문 이어붙이기
-    if (line.trim()) {
-      out.push({ date: curDate || saved || "", time: "", ts: "", sender: "", text: line.trim(), type: "system" });
-    }
+    // 시각 없는 입퇴장 안내
+    if (RE.join.test(line)) { sys(line); continue; }
+    // 앞 말풍선에 이어지는 줄
+    if (cur) { cur.text += "\n" + raw; continue; }
+    if (line) sys(line);
   }
   push();
 
-  // 날짜가 비어 있는 항목 보정
   let last = out.find(x => x.date)?.date || saved || new Date().toISOString().slice(0, 10);
   for (const x of out) { if (!x.date) x.date = last; else last = x.date; }
-
   return { msgs: out, room, saved };
 }
 
-/* ────────────────────────── 렌더 아이템 구성 ────────────────────────── */
+/* ─────────────────────────── 렌더 단위 ─────────────────────────── */
 function buildItems() {
   items = []; msgItem = new Array(msgs.length); dateFirst = new Map();
   let lastDate = null;
   for (let i = 0; i < msgs.length; i++) {
     const m = msgs[i];
-    if (m.date !== lastDate) {
-      dateFirst.set(m.date, items.length);
-      items.push({ kind: "date", date: m.date });
-      lastDate = m.date;
-    }
+    if (m.date !== lastDate) { dateFirst.set(m.date, items.length); items.push({ kind: "date", date: m.date }); lastDate = m.date; }
     msgItem[i] = items.length;
     if (m.type !== "talk") { items.push({ kind: "system", m, mi: i }); continue; }
     const p = msgs[i - 1], n = msgs[i + 1];
-    const head = !(p && p.type === "talk" && p.sender === m.sender && p.time === m.time && p.date === m.date);
-    const tail = !(n && n.type === "talk" && n.sender === m.sender && n.time === m.time && n.date === m.date);
-    items.push({ kind: "talk", m, mi: i, head, tail });
+    const same = (a, b) => a && a.type === "talk" && a.sender === b.sender && a.hm === b.hm && a.date === b.date;
+    items.push({ kind: "talk", m, mi: i, head: !same(p, m), tail: !same(n, m) });
   }
   dateList = [...dateFirst.keys()].sort();
+  monthList = [...new Set(dateList.map(d => d.slice(0, 7)))];
 }
 
-/* ────────────────────────────── HTML 생성 ────────────────────────────── */
+/* ─────────────────────────── HTML ─────────────────────────── */
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const URL_RE = /(https?:\/\/[^\s<]+|www\.[^\s<]+)/gi;
-
 let markRe = null;
-function setQuery(q) {
-  query = q;
-  markRe = q ? new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi") : null;
-}
-function hl(escaped) {
-  if (!markRe) return escaped;
-  markRe.lastIndex = 0;
-  return escaped.replace(markRe, m => "<mark>" + m + "</mark>");
-}
+const setQuery = q => { query = q; markRe = q ? new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi") : null; };
+function hl(s) { if (!markRe) return s; markRe.lastIndex = 0; return s.replace(markRe, x => "<mark>" + x + "</mark>"); }
 function body(text) {
-  let out = "", last = 0, m;
-  URL_RE.lastIndex = 0;
+  let out = "", last = 0, m; URL_RE.lastIndex = 0;
   while ((m = URL_RE.exec(text))) {
     out += hl(esc(text.slice(last, m.index)));
     const url = m[0], href = url.startsWith("www.") ? "http://" + url : url;
@@ -356,115 +360,112 @@ function body(text) {
   }
   return out + hl(esc(text.slice(last)));
 }
-
 const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
 function dateLabel(d) {
   const [y, m, dd] = d.split("-").map(Number);
-  const w = WEEK[new Date(y, m - 1, dd).getDay()];
-  return `${y}년 ${m}월 ${dd}일 ${w}요일`;
+  return `${y}년 ${m}월 ${dd}일 ${WEEK[new Date(y, m - 1, dd).getDay()]}요일`;
 }
-function color(name) {
+/* 같은 이름 = 항상 같은 프로필 (색 + 도형) */
+const SHAPES = ["◔", "◑", "◕", "●", "◆", "▲", "★", "✿", "❍", "☁", "☺", "✚"];
+function persona(name) {
   let h = 0;
-  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
-  return `hsl(${h} 34% 52%)`;
+  for (let i = 0; i < name.length; i++) h = (h * 131 + name.charCodeAt(i)) >>> 0;
+  const hue = h % 360, shape = SHAPES[h % SHAPES.length];
+  const ch = name.trim().charAt(0) || "?";
+  return { bg: `linear-gradient(160deg,hsl(${hue} 46% 62%),hsl(${(hue + 28) % 360} 42% 48%))`, ch, shape };
 }
 
 function itemHTML(it, i) {
   if (it.kind === "date")
-    return `<div class="datesep" data-i="${i}" id="it${i}"><span>${esc(dateLabel(it.date))}</span></div>`;
+    return `<div class="datesep" data-i="${i}"><button type="button" data-date="${it.date}">${esc(dateLabel(it.date))}</button></div>`;
   if (it.kind === "system")
     return `<div class="sys" data-i="${i}" id="it${i}"><span>${body(it.m.text)}</span></div>`;
 
   const m = it.m, mine = me && m.sender === me;
   const cls = ["msg", mine ? "mine" : "", it.head ? "head" : "", i === focusItem ? "focus" : ""].join(" ");
-  const av = mine ? "" : it.head
-    ? `<div class="avatar" style="background:${color(m.sender)}">${esc(m.sender.trim().charAt(0) || "?")}</div>`
-    : `<div class="avatar ghost"></div>`;
+  let av = "";
+  if (!mine) {
+    if (it.head) { const p = persona(m.sender); av = `<div class="avatar" style="background:${p.bg}" title="${esc(m.sender)}">${esc(p.ch)}</div>`; }
+    else av = `<div class="avatar ghost"></div>`;
+  }
   const nm = (!mine && it.head) ? `<div class="name">${esc(m.sender)}</div>` : "";
-  const tm = it.tail ? `<span class="time">${esc(m.time)}</span>` : "";
+  const tm = it.tail && m.time ? `<span class="time">${esc(m.time)}</span>` : "";
   return `<div class="${cls}" data-i="${i}" id="it${i}">${av}<div class="stack">${nm}
     <div class="line"><div class="bubble">${body(m.text)}</div>${tm}</div></div></div>`;
 }
+function slice(a, b) { let s = ""; for (let i = a; i < b; i++) s += itemHTML(items[i], i); return s; }
 
-function slice(a, b) {
-  let s = "";
-  for (let i = a; i < b; i++) s += itemHTML(items[i], i);
-  return s;
-}
-
-/* ────────────────────────── 윈도우 스크롤 렌더 ────────────────────────── */
-function renderWindow(start, end, scrollTo) {
-  winStart = Math.max(0, start);
-  winEnd = Math.min(items.length, end);
+/* ─────────────────────────── 창 렌더 ─────────────────────────── */
+function renderWindow(start, end, to) {
+  winStart = Math.max(0, start); winEnd = Math.min(items.length, end);
   wrap.innerHTML = slice(winStart, winEnd);
-  if (scrollTo === "bottom") chat.scrollTop = chat.scrollHeight;
-  else if (scrollTo === "top") chat.scrollTop = 0;
-  else if (typeof scrollTo === "number") {
-    const el = $("it" + scrollTo);
+  if (to === "bottom") chat.scrollTop = chat.scrollHeight;
+  else if (to === "top") chat.scrollTop = 0;
+  else if (typeof to === "number") {
+    const el = $("it" + to) || wrap.querySelector(`[data-i="${to}"]`);
     if (el) chat.scrollTop = el.offsetTop - chat.clientHeight / 2 + el.offsetHeight / 2;
   }
+  syncDate();
 }
-
 function extend() {
   if (busy || !items.length) return;
   busy = true;
   const near = chat.scrollTop < PAD, far = chat.scrollHeight - chat.scrollTop - chat.clientHeight < PAD;
-
   if (near && winStart > 0) {
-    const ns = Math.max(0, winStart - CHUNK);
-    const h0 = chat.scrollHeight, t0 = chat.scrollTop;
+    const ns = Math.max(0, winStart - CHUNK), h0 = chat.scrollHeight, t0 = chat.scrollTop;
     wrap.insertAdjacentHTML("afterbegin", slice(ns, winStart));
-    winStart = ns;
-    chat.scrollTop = t0 + (chat.scrollHeight - h0);
-    while (winEnd - winStart > MAX_WIN) {                 // 아래쪽 정리 (스크롤 영향 없음)
+    winStart = ns; chat.scrollTop = t0 + (chat.scrollHeight - h0);
+    while (winEnd - winStart > MAX_WIN) {
       const cut = Math.min(CHUNK, winEnd - winStart - MAX_WIN + CHUNK);
       for (let k = 0; k < cut && wrap.lastElementChild; k++) wrap.lastElementChild.remove();
       winEnd -= cut;
     }
   } else if (far && winEnd < items.length) {
     const ne = Math.min(items.length, winEnd + CHUNK);
-    wrap.insertAdjacentHTML("beforeend", slice(winEnd, ne));
-    winEnd = ne;
-    while (winEnd - winStart > MAX_WIN) {                 // 위쪽 정리 (스크롤 보정)
+    wrap.insertAdjacentHTML("beforeend", slice(winEnd, ne)); winEnd = ne;
+    while (winEnd - winStart > MAX_WIN) {
       const h0 = chat.scrollHeight, t0 = chat.scrollTop;
       const cut = Math.min(CHUNK, winEnd - winStart - MAX_WIN + CHUNK);
       for (let k = 0; k < cut && wrap.firstElementChild; k++) wrap.firstElementChild.remove();
-      winStart += cut;
-      chat.scrollTop = t0 - (h0 - chat.scrollHeight);
+      winStart += cut; chat.scrollTop = t0 - (h0 - chat.scrollHeight);
     }
   }
   busy = false;
 }
-
 let ticking = false;
 chat.addEventListener("scroll", () => {
   if (ticking) return;
   ticking = true;
-  requestAnimationFrame(() => { extend(); ticking = false; });
+  requestAnimationFrame(() => { extend(); syncDate(); ticking = false; });
 }, { passive: true });
 
+function syncDate() {                       // 화면 맨 위에 보이는 날짜를 기억
+  const kids = wrap.children;
+  for (let i = 0; i < kids.length; i++) {
+    const el = kids[i];
+    if (el.offsetTop + el.offsetHeight > chat.scrollTop) {
+      const idx = +el.dataset.i;
+      for (let j = idx; j >= 0; j--) if (items[j] && items[j].kind === "date") { curDate = items[j].date; break; }
+      break;
+    }
+  }
+}
 function jump(idx) {
   focusItem = idx;
   if (idx >= winStart + 20 && idx < winEnd - 20) {
     wrap.querySelector(".msg.focus")?.classList.remove("focus");
-    const el = $("it" + idx);
-    if (el) {
-      el.classList.add("focus");
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
+    const el = $("it" + idx) || wrap.querySelector(`[data-i="${idx}"]`);
+    if (el) { el.classList.add("focus"); el.scrollIntoView({ behavior: "smooth", block: "center" }); syncDate(); return; }
   }
   renderWindow(idx - 150, idx + 250, idx);
 }
 
-/* ────────────────────────────── 검색 ────────────────────────────── */
+/* ─────────────────────────── 검색 ─────────────────────────── */
 function runSearch(q) {
-  setQuery(q.trim());
-  hits = []; hitPos = -1;
+  setQuery(q.trim()); hits = []; hitPos = -1;
   if (query) {
     const low = query.toLowerCase();
-    for (let i = 0; i < msgs.length; i++)
-      if (msgs[i].text.toLowerCase().includes(low)) hits.push(msgItem[i]);
+    for (let i = 0; i < msgs.length; i++) if (msgs[i].text.toLowerCase().includes(low)) hits.push(msgItem[i]);
   }
   updateHits();
   renderWindow(winStart, winEnd, focusItem >= 0 ? focusItem : null);
@@ -477,125 +478,145 @@ function updateHits() {
 function step(dir) {
   if (!hits.length) return;
   hitPos = (hitPos + dir + hits.length) % hits.length;
-  updateHits();
-  jump(hits[hitPos]);
+  updateHits(); jump(hits[hitPos]);
 }
 
-/* ────────────────────────────── 파일 열기 ────────────────────────────── */
+/* ─────────────────────────── 달력 ─────────────────────────── */
+let calYM = "";
+function openCal(d) {
+  if (!dateList.length) return;
+  calYM = (d || curDate || dateList[dateList.length - 1]).slice(0, 7);
+  $("calMonth").innerHTML = monthList.map(m =>
+    `<option value="${m}">${m.replace("-", ".")}</option>`).join("");
+  drawCal();
+  $("calBack").classList.remove("hide");
+}
+function closeCal() { $("calBack").classList.add("hide"); }
+function drawCal() {
+  $("calMonth").value = monthList.includes(calYM) ? calYM : monthList[monthList.length - 1];
+  calYM = $("calMonth").value;
+  const i = monthList.indexOf(calYM);
+  $("calPrev").disabled = i <= 0; $("calNext").disabled = i >= monthList.length - 1;
+
+  $("calDow").innerHTML = ["S", "M", "T", "W", "T", "F", "S"]
+    .map((w, k) => `<div class="dow${k === 0 ? " sun" : ""}">${w}</div>`).join("");
+
+  const [y, mo] = calYM.split("-").map(Number);
+  const first = new Date(y, mo - 1, 1).getDay(), len = new Date(y, mo, 0).getDate();
+  let html = "";
+  for (let k = 0; k < first; k++) html += `<div></div>`;
+  for (let dd = 1; dd <= len; dd++) {
+    const ds = `${y}-${pad2(mo)}-${pad2(dd)}`, has = dateFirst.has(ds);
+    html += `<button class="day${has ? " has" : ""}${ds === curDate ? " sel" : ""}"${has ? ` data-go="${ds}"` : " disabled"}>${dd}</button>`;
+  }
+  $("calGrid").innerHTML = html;
+}
+$("calPrev").onclick = () => { calYM = monthList[monthList.indexOf(calYM) - 1] || calYM; drawCal(); };
+$("calNext").onclick = () => { calYM = monthList[monthList.indexOf(calYM) + 1] || calYM; drawCal(); };
+$("calMonth").onchange = e => { calYM = e.target.value; drawCal(); };
+$("calClose").onclick = closeCal;
+$("calBack").addEventListener("click", e => { if (e.target === $("calBack")) closeCal(); });
+$("calGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  curDate = b.dataset.go; closeCal(); jump(dateFirst.get(curDate));
+});
+wrap.addEventListener("click", e => {
+  const b = e.target.closest("[data-date]"); if (b) openCal(b.dataset.date);
+});
+$("dateBtn").onclick = () => openCal(curDate);
+function shiftDay(dir) {
+  if (!dateList.length) return;
+  let i = dateList.indexOf(curDate || dateList[0]);
+  if (i === -1) i = 0;
+  i = Math.min(dateList.length - 1, Math.max(0, i + dir));
+  curDate = dateList[i]; jump(dateFirst.get(curDate));
+}
+$("dayPrev").onclick = () => shiftDay(-1);
+$("dayNext").onclick = () => shiftDay(1);
+
+/* ─────────────────────────── 파일 열기 ─────────────────────────── */
 async function readFile(file) {
   const buf = await file.arrayBuffer();
   let text = new TextDecoder("utf-8").decode(buf);
   const bad = (text.match(/\uFFFD/g) || []).length;
-  if (bad > 20 && bad / text.length > 0.0005) {
-    try { text = new TextDecoder("euc-kr").decode(buf); } catch (e) { /* keep utf-8 */ }
-  }
+  if (bad > 20 && bad / text.length > 0.0005) { try { text = new TextDecoder("euc-kr").decode(buf); } catch (e) {} }
   return text;
 }
-
+function showDiag(text) {
+  const sample = text.split(/\r?\n/).filter(l => l.trim()).slice(0, 8).join("\n");
+  $("diagLines").textContent = sample;
+  $("diag").classList.remove("hide");
+  console.log("[형식 미인식] 앞부분 8줄:\n" + sample);
+}
 async function load(file) {
   if (!file) return;
   toast("대화를 불러오는 중…", 60000);
   try {
     const text = await readFile(file);
     const res = parse(text);
-    if (!res.msgs.length) { toast("이 파일에서 대화를 찾지 못했습니다. 카카오톡 텍스트 내보내기 파일인지 확인해 주세요."); return; }
+    const talk = res.msgs.filter(m => m.type === "talk");
+    if (!talk.length) {
+      showDiag(text);
+      toast("이 파일의 대화 형식을 인식하지 못했습니다. 화면에 표시된 앞부분 8줄을 알려주세요.", 6000);
+      return;
+    }
+    $("diag").classList.add("hide");
 
-    msgs = res.msgs;
-    me = ""; hits = []; hitPos = -1; focusItem = -1; setQuery("");
+    msgs = res.msgs; me = ""; hits = []; hitPos = -1; focusItem = -1; setQuery("");
     buildItems();
 
-    // 참여자 목록 (메시지 많은 순)
     const cnt = new Map();
-    for (const m of msgs) if (m.type === "talk") cnt.set(m.sender, (cnt.get(m.sender) || 0) + 1);
+    for (const m of talk) cnt.set(m.sender, (cnt.get(m.sender) || 0) + 1);
     const people = [...cnt.entries()].sort((a, b) => b[1] - a[1]);
     $("meSel").innerHTML = `<option value="">선택 안 함</option>` +
-      people.map(([n, c]) => `<option value="${esc(n)}">${esc(n)} (${c.toLocaleString()})</option>`).join("");
+      people.map(([n, c]) => `<option value="${esc(n)}">${esc(n)} · ${c.toLocaleString()}</option>`).join("");
 
     $("roomName").textContent = res.room || file.name.replace(/\.txt$/i, "");
-    $("metaInfo").textContent =
-      `${msgs.length.toLocaleString()}건 · 참여자 ${people.length}명 · ${dateList[0]} ~ ${dateList[dateList.length - 1]}`;
-    const dp = $("datePick");
-    dp.min = dateList[0]; dp.max = dateList[dateList.length - 1]; dp.value = dateList[dateList.length - 1];
-    $("q").value = "";
-    updateHits();
+    $("metaInfo").textContent = `${talk.length.toLocaleString()}건 · 참여자 ${people.length}명 · ${dateList[0]} ~ ${dateList[dateList.length - 1]}`;
+    $("q").value = ""; updateHits();
+    curDate = dateList[dateList.length - 1];
 
-    $("start").classList.add("hide");
-    $("bar").classList.remove("hide");
-    $("main").classList.remove("hide");
+    $("start").classList.add("hide"); $("bar").classList.remove("hide"); $("main").classList.remove("hide");
     renderWindow(items.length - 400, items.length, "bottom");
-    toast(`${msgs.length.toLocaleString()}건을 불러왔습니다 · 상단 '내 이름'에서 본인을 고르면 오른쪽 노란 말풍선으로 표시됩니다`, 5000);
+    toast(`${talk.length.toLocaleString()}건 · 참여자 ${people.length}명 — 상단 '내 이름'에서 본인을 고르세요`, 5000);
   } catch (e) {
     console.error(e);
     toast("파일을 여는 중 문제가 생겼습니다. 다른 파일로 다시 시도해 주세요.");
   }
 }
 
-/* ────────────────────────────── UI 배선 ────────────────────────────── */
+/* ─────────────────────────── 조작 ─────────────────────────── */
 let toastTimer;
-function toast(msg, ms = 2200) {
+function toast(msg, ms = 2400) {
   let t = document.querySelector(".toast");
   if (!t) { t = document.createElement("div"); t.className = "toast"; document.body.appendChild(t); }
   t.textContent = msg; t.style.opacity = "1";
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { t.style.opacity = "0"; }, ms);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.opacity = "0"; }, ms);
 }
-
 $("btnOpen").onclick = $("btnOpen2").onclick = () => $("file").click();
 $("file").onchange = e => { load(e.target.files[0]); e.target.value = ""; };
-
 const drop = $("drop");
-["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => {
-  e.preventDefault(); drop.classList.add("drag");
-}));
+["dragenter", "dragover"].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("drag"); }));
 ["dragleave", "drop"].forEach(ev => document.addEventListener(ev, e => {
   e.preventDefault(); if (ev === "drop" || e.target === document.documentElement) drop.classList.remove("drag");
 }));
 document.addEventListener("drop", e => { if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]); });
 
 let searchTimer;
-$("q").addEventListener("input", e => {
-  clearTimeout(searchTimer);
-  const v = e.target.value;
-  searchTimer = setTimeout(() => runSearch(v), 220);
-});
+$("q").addEventListener("input", e => { clearTimeout(searchTimer); const v = e.target.value; searchTimer = setTimeout(() => runSearch(v), 220); });
 $("q").addEventListener("keydown", e => {
   if (e.key !== "Enter") return;
-  e.preventDefault();
-  clearTimeout(searchTimer);
+  e.preventDefault(); clearTimeout(searchTimer);
   if (e.target.value.trim() !== query) runSearch(e.target.value); else step(e.shiftKey ? -1 : 1);
 });
 $("prevHit").onclick = () => step(-1);
 $("nextHit").onclick = () => step(1);
-
-function goDate(d) {
-  if (!dateList.length) return;
-  let target = dateFirst.get(d);
-  if (target === undefined) {                       // 대화 없는 날 → 가장 가까운 다음 날짜
-    const nxt = dateList.find(x => x >= d) || dateList[dateList.length - 1];
-    target = dateFirst.get(nxt);
-    $("datePick").value = nxt;
-    toast(`${d}에는 대화가 없어 ${nxt}로 이동했습니다`);
-  }
-  jump(target);
-}
-$("datePick").onchange = e => goDate(e.target.value);
-$("dayPrev").onclick = () => {
-  const i = dateList.indexOf($("datePick").value);
-  const j = i > 0 ? i - 1 : (i === -1 ? dateList.length - 1 : 0);
-  $("datePick").value = dateList[j]; goDate(dateList[j]);
-};
-$("dayNext").onclick = () => {
-  const i = dateList.indexOf($("datePick").value);
-  const j = i >= 0 && i < dateList.length - 1 ? i + 1 : (i === -1 ? 0 : dateList.length - 1);
-  $("datePick").value = dateList[j]; goDate(dateList[j]);
-};
 $("meSel").onchange = e => { me = e.target.value; renderWindow(winStart, winEnd, focusItem >= 0 ? focusItem : null); };
 $("toTop").onclick = () => renderWindow(0, 400, "top");
 $("toBottom").onclick = () => renderWindow(items.length - 400, items.length, "bottom");
-
 document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeCal(); if (document.activeElement === $("q")) $("q").blur(); }
   if (e.key === "/" && document.activeElement !== $("q")) { e.preventDefault(); $("q").focus(); }
-  if (e.key === "Escape" && document.activeElement === $("q")) $("q").blur();
 });
 </script>
 </body>
